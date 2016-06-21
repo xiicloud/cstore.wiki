@@ -298,9 +298,20 @@ done
 ![44](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/44-shard-init-output.png)
 
 我们看一下面板express的输出：
+
+这是mongo express的首页，可以查看到该mongos上的访问概括
+
 ![62](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/62-demo.png)
+
+我们查看config这个db下表里的数据，特别是和集群配置有关的：
+
+mongos表：
 ![63](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/63-demo.png)
+
+有哪些分片呢？我们看到了RS0 RS1 RS2 RS3:
 ![64](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/64-demo.png)
+
+我们可以创建一个名为csphere的db试试：
 ![65](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/65-demo.png)
 
 后续，可以参考mongo文档，在开发中，设置您的sharding key等。更进一步的mongodb管理，请参考官方文档
