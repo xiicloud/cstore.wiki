@@ -30,6 +30,7 @@ mongo集群涉及到多个服务，包括：
 ### 拓扑图
 本次部署，configdb3台，mongo数据节点12台，分成4个分片，每个分片1主2从
 
+![00](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/00-deploy-tuopu.png)
 
 ## 首先准备mongo镜像
 
