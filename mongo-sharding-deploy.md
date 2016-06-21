@@ -92,31 +92,31 @@ rs.status()
 ### 开始编排configdb服务
 
 #### 第一步 创建模版
-![01]
+![01](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/01-create-temp.png)
 
 #### 第二步 选择mongo镜像，指定cmd
-![02]
+![02](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/02-configdb-addimage.png)
 
 #### 第三步 设置容器参数，关联配置文件
-![03]
+![03](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/03-configdb-setpara.png)
 
 #### 第四步 健康检查策略
-![04]
+![04](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/04-configdb-health.png)
 
 #### 第五步 设置部署策略，默认部署容器数量
-![05]
+![05](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/05-configdb-deploy.png)
 
 ### 初始化configdb为replicaset集群
 我们通过添加一个one-off的服务`configsvr-init`，该服务执行初始化动作后将会自动退出
 
 #### 第一步 选择mongo镜像，指定cmd
-![11]
+![11](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/11-configdb-init-addimage.png)
 
 #### 第二步 设置容器参数，关联js脚本
-![12]
+![12](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/12-configdb-init-setpara.png)
 
 #### 第三步 设置部署策略，优先级数字设为11(configdb优先级10)
-![13]
+![13](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/13-configdb-init-deploy.png)
 
 至此，configdb的编排算是完成了。我们接下来编排mongos服务
 
@@ -137,18 +137,18 @@ mongo的配置文件我们一般放到/etc/下
 
 ### 编排mongos模版
 #### 第一步 选择镜像，指定cmd参数
-![21]
+![21](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/21-mongos-addimage.png)
 
 注意cmd里执行的是mongos
 
 #### 第二步 设置容器参数，关联mongos配置
-![22]
+![22](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/22-mongos-setpara.png)
 
 #### 第三步 健康检查
-![23]
+![23](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/23-mongos-health.png)
 
 #### 第四步 设置部署策略，注意优先级
-![24]
+![24](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/24-mongos-deploy.png)
 
 mongos必须在configdb集群初始化后运行, 接下来我们开始编排mongo的数据节点服务，这是集群中最复杂的部分
 
@@ -181,16 +181,16 @@ replication:
 
 ### 编排mongo shard服务
 #### 第一步 添加mongo镜像，指定cmd参数
-![31]
+![31](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/31-shard-addimage.png)
 
 #### 第二步 设置参数，关联配置
-![32]
+![32](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/32-shard-setpara.png)
 
 #### 第三步 健康检查
-![33]
+![33](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/33-shard-health.png)
 
 #### 第四步 设置部署
-![34]
+![34](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/34-shard-deploy.png)
 
 有了上面的数据节点后，我们发现，还没有初始化replset，也没有将每个replset加入到sharding里，下面我们来做shard初始化工作
 
@@ -258,13 +258,13 @@ done
 ### 开始编排shard-init服务
 该服务是one-off执行
 #### 第一步 添加镜像，指定cmd为init.sh
-![41]
+![41](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/41-shard-init-addimage.png)
 
 #### 第二步 设置参数，同步脚本init.sh
-![42]
+![42](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/42-shard-init-setpara.png)
 
 #### 第三步 设置部署优先级
-![43]
+![43](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/43-shard-init-deploy.png)
 
 到这里mongo sharding集群的编排工作基本就完成了。接下来我们为mongo服务添加一个可视化面板，方便我们的使用
 
@@ -272,19 +272,19 @@ done
 
 #### 第一步 添加mongo express镜像
 
-![51]
+![51](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/51-express-addimage.png)
 
 #### 第二步 设置环境变量
 
-![52]
+![52](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/52-express-deploy.png)
 
 #### 第三步 健康检查
 
-![53]
+![53](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/53-express-health.png)
 
 #### 第四步 设置部署优先级
 
-![54]
+![54](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/54-express-setpara.png)
 
 至此，编排工作全部完成。下面我们来测试刚才的工作成果。。
 
@@ -292,16 +292,16 @@ done
 
 点击部署，生成一个应用实例，我们命名为`m`。
 
-![61]
+![61](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/61-demo.png)
 
 我们看一下shard-init的初始化输出：
-![44]
+![44](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/44-shard-init-output.png)
 
 我们看一下面板express的输出：
-![62]
-![63]
-![64]
-![65]
+![62](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/62-demo.png)
+![63](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/63-demo.png)
+![64](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/64-demo.png)
+![65](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/65-demo.png)
 
 后续，可以参考mongo文档，在开发中，设置您的sharding key等。更进一步的mongodb管理，请参考官方文档
 
