@@ -276,7 +276,7 @@ done
 
 #### 第二步 设置环境变量
 
-![52](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/52-express-deploy.png)
+![52](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/52-express-setpara.png)
 
 #### 第三步 健康检查
 
@@ -284,7 +284,7 @@ done
 
 #### 第四步 设置部署优先级
 
-![54](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/54-express-setpara.png)
+![54](https://raw.githubusercontent.com/wiki/nicescale/cstore/assets/54-express-deploy.png)
 
 至此，编排工作全部完成。下面我们来测试刚才的工作成果。。
 
